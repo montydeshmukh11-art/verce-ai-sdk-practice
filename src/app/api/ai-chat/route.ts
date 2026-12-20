@@ -1,7 +1,8 @@
 
 import { groq } from "@ai-sdk/groq";
-import { generateText } from "ai";
+import { createUIMessageStreamResponse, generateText, streamText, toUIMessageStream } from "ai";
 
+//Generatetext method basic implementation
 export async function POST(req: Request) {
 
     try {
@@ -23,3 +24,4 @@ export async function POST(req: Request) {
 
 
 }
+
