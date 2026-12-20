@@ -16,6 +16,15 @@ export async function POST(req: Request) {
             model: groq('qwen/qwen3.8-27b'),
             prompt
         })
+        // To check how much token is used for input,output and total
+
+        result.usage.then((usage) => {
+            console.log(
+                usage.inputTokens,
+                usage.outputTokens,
+                usage.totalTokens
+            )
+        })
 
         // return result.toUIMessageStreamResponse() This method is depricated
         // latest way of returning message stream response
