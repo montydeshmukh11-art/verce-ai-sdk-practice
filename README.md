@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# next-ai — Vercel AI SDK Practice Project
+
+A Next.js practice project built purely to explore and experiment with core features of the **Vercel AI SDK** (`ai`, `@ai-sdk/react`, and `@ai-sdk/groq`).
+
+> [!NOTE]
+> - **Manual URL Navigation:** The home page (`/`) has **not** been edited and still shows the default Next.js starter template. There are no navigation links on the home page—to view a topic, edit the URL in your browser directly (for example, `http://localhost:3000/ui/chat`).
+> - **Styling:** Because this is strictly a practice project focused on AI SDK functionality, please ignore the minimal/unpolished styling across the pages.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (`16.5.3`) with App Router & TypeScript
+- **AI SDK:** `ai`, `@ai-sdk/react`, `@ai-sdk/groq` (using `qwen/qwen3.8-27b`)
+- **Validation:** `zod`
+- **Styling:** Tailwind CSS
+
+---
+
+## Available Routes & Topics
+
+Visit any of the following routes directly in your browser after starting the dev server:
+
+| UI Route | API Endpoint | Topic / AI SDK Features Covered |
+| --- | --- | --- |
+| `/ui/ai-chat` | `/api/ai-chat` | Basic non-streaming text generation using `generateText` and `fetch`. |
+| `/ui/stream` | `/api/streamText` | Streaming text completions using `streamText`, `toUIMessageStream`, `createUIMessageStreamResponse`, and `useCompletion` (also logs token usage). |
+| `/ui/chat` | `/api/chat` | Multi-turn streaming chat using `useChat` with `DefaultChatTransport`, `convertToModelMessages`, and `streamText`. |
+| `/ui/structured` | `/api/structured-data` | Streaming structured JSON output (a recipe generator) using `streamText` with `Output.object`, a `zod` schema (`recipeSchema`), and `useObject`. |
+| `/ui/tools` | `/api/tools` | Tool calling in chat using `tool`, `InferUITools`, `stepCountIs`, and `useChat` (includes a practice `getWeather` tool with mock data for `goutham` and `metropolis`). |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment variables:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   Create a `.env.local` file in the project root with your Groq API key:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```env
+   GROQ_API_KEY=your_groq_api_key_here
+   ```
 
-## Learn More
+3. **Run the development server:**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Navigate to a topic:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Open your browser and go directly to one of the routes above, such as:
+   - `http://localhost:3000/ui/ai-chat`
+   - `http://localhost:3000/ui/stream`
+   - `http://localhost:3000/ui/chat`
+   - `http://localhost:3000/ui/structured`
+   - `http://localhost:3000/ui/tools`
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
